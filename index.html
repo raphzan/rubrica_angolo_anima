@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Il mio angolo dell'anima</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,600&family=Source+Serif+4:ital,opsz,wght@0,8..60,300;0,8..60,400;1,8..60,300&family=DM+Mono:wght@300;400&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --ink: #1a1410;
+    --paper: #f5f0e8;
+    --warm-mid: #8a7560;
+    --accent: #b85c38;
+    --rule: #c9b99a;
+    --light-bg: #faf7f2;
+  }
+
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: 'Source Serif 4', Georgia, serif;
+    font-weight: 300;
+    line-height: 1.75;
+    max-width: 620px;   /* si adatta se il CMS restringe ulteriormente */
+    margin: 0 auto;
+    padding: 0 0 60px;
+  }
+
+  /* ── TESTATA RUBRICA ── */
+  .rubrica-header {
+    border-bottom: 1px solid var(--rule);
+    padding: 28px 0 22px;
+    margin-bottom: 36px;
+  }
+
+  .rubrica-eyebrow {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--accent);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+
+  .rubrica-eyebrow::before {
+    content: '';
+    display: inline-block;
+    width: 24px;
+    height: 1px;
+    background: var(--accent);
+  }
+
+  .rubrica-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(44px, 10vw, 72px);
+    font-weight: 700;
+    line-height: 0.92;
+    letter-spacing: -0.02em;
+  }
+
+  .rubrica-title em {
+    font-style: italic;
+    color: var(--accent);
+  }
+
+  .rubrica-tagline {
+    font-family: 'Source Serif 4', serif;
+    font-size: 16px;
+    font-style: italic;
+    color: var(--warm-mid);
+    margin-top: 12px;
+  }
+
+  /* ── TESTO ARTICOLO ── */
+  .body-text p {
+    font-size: 16px;
+    line-height: 1.8;
+    margin-bottom: 22px;
+    color: var(--ink);
+  }
+
+  .body-text p:first-child::first-letter {
+    font-family: 'Playfair Display', serif;
+    font-size: 58px;
+    font-weight: 700;
+    float: left;
+    line-height: 0.82;
+    margin-right: 7px;
+    margin-top: 6px;
+    color: var(--accent);
+  }
+
+  .body-text strong { font-weight: 400; letter-spacing: 0.01em; border-bottom: 1px solid var(--rule); }
+
+  /* ── PULL QUOTE ── */
+  .pull-quote {
+    border-left: 3px solid var(--accent);
+    padding: 16px 0 16px 22px;
+    margin: 36px 0;
+  }
+
+  .pull-quote p {
+    font-family: 'Playfair Display', serif;
+    font-size: 20px !important;
+    font-style: italic;
+    line-height: 1.4 !important;
+    color: var(--warm-mid) !important;
+    margin: 0 !important;
+  }
+
+  /* ── SEPARATORE ── */
+  .divider {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin: 40px 0;
+    color: var(--rule);
+  }
+  .divider::before, .divider::after {
+    content: ''; flex: 1; height: 1px; background: var(--rule);
+  }
+  .divider span {
+    font-family: 'DM Mono', monospace;
+    font-size: 14px;
+    color: var(--accent);
+    letter-spacing: 0.05em;
+  }
+
+  /* ── INFO STRIP (sostituisce i box laterali) ── */
+  .info-strip {
+    background: var(--light-bg);
+    border: 1px solid var(--rule);
+    border-left: 3px solid var(--accent);
+    padding: 18px 20px;
+    margin: 28px 0;
+    display: flex;
+    gap: 20px;
+    align-items: flex-start;
+    flex-wrap: wrap;
+  }
+
+  .info-item {
+    flex: 1;
+    min-width: 140px;
+  }
+
+  .info-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 5px;
+  }
+
+  .info-value {
+    font-size: 13px;
+    line-height: 1.55;
+    color: var(--warm-mid);
+  }
+
+  .info-value a {
+    color: var(--accent);
+    text-decoration: none;
+    font-family: 'DM Mono', monospace;
+    font-size: 12px;
+    letter-spacing: 0.04em;
+  }
+
+  /* ── DOMANDA ── */
+  .question-block {
+    background: var(--ink);
+    color: var(--paper);
+    padding: 48px 28px 40px;
+    margin: 44px 0;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .question-block::before {
+    content: '"';
+    position: absolute;
+    top: -30px; left: 50%;
+    transform: translateX(-50%);
+    font-family: 'Playfair Display', serif;
+    font-size: 180px;
+    color: rgba(245,240,232,0.04);
+    line-height: 1;
+    pointer-events: none;
+  }
+
+  .question-block h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(20px, 5vw, 28px);
+    font-weight: 400;
+    font-style: italic;
+    line-height: 1.3;
+    margin-bottom: 8px;
+    position: relative;
+  }
+
+  .question-block .sub {
+    font-size: 14px;
+    color: rgba(245,240,232,0.55);
+    font-style: italic;
+    margin-bottom: 36px;
+    position: relative;
+  }
+
+  /* ── FORM ── */
+  .form-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    position: relative;
+  }
+
+  .form-stack textarea {
+    background: rgba(245,240,232,0.06);
+    border: 1px solid rgba(245,240,232,0.2);
+    color: var(--paper);
+    font-family: 'Source Serif 4', serif;
+    font-size: 14px;
+    padding: 16px 18px;
+    resize: none;
+    height: 100px;
+    outline: none;
+    width: 100%;
+    transition: border-color 0.2s;
+  }
+
+  .form-stack textarea:focus { border-color: rgba(245,240,232,0.45); }
+  .form-stack textarea::placeholder { color: rgba(245,240,232,0.3); }
+
+  .form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+
+  .form-stack input {
+    background: rgba(245,240,232,0.06);
+    border: 1px solid rgba(245,240,232,0.2);
+    color: var(--paper);
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.05em;
+    padding: 13px 16px;
+    outline: none;
+    width: 100%;
+  }
+
+  .form-stack input::placeholder { color: rgba(245,240,232,0.3); }
+
+  .upload-row {
+    border: 1px dashed rgba(245,240,232,0.25);
+    padding: 13px;
+    font-family: 'DM Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: rgba(245,240,232,0.4);
+    text-align: center;
+    cursor: pointer;
+  }
+
+  .submit-btn {
+    background: var(--accent);
+    border: none;
+    color: var(--paper);
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    padding: 16px;
+    cursor: pointer;
+    width: 100%;
+    transition: background 0.2s;
+  }
+  .submit-btn:hover { background: #9a4a2a; }
+
+  /* ── LETTORI ── */
+  .readers-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    border-bottom: 1px solid var(--rule);
+    padding-bottom: 14px;
+    margin: 44px 0 24px;
+  }
+
+  .readers-header h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    font-weight: 400;
+  }
+
+  .readers-header span {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    color: var(--warm-mid);
+    letter-spacing: 0.1em;
+  }
+
+  /* card verticali, una sotto l'altra */
+  .reader-card {
+    border-bottom: 1px solid var(--rule);
+    padding: 22px 0;
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 0 20px;
+    align-items: start;
+  }
+
+  .card-num {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    color: var(--accent);
+    letter-spacing: 0.1em;
+    padding-top: 2px;
+  }
+
+  .card-location {
+    font-family: 'DM Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 7px;
+  }
+
+  .card-quote {
+    font-size: 15px;
+    font-style: italic;
+    line-height: 1.65;
+    color: var(--ink);
+    margin-bottom: 8px;
+  }
+
+  .card-author {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    color: var(--warm-mid);
+    letter-spacing: 0.06em;
+  }
+
+  /* ── MAPPA TEASER ── */
+  .map-teaser {
+    margin-top: 44px;
+    border: 1px solid var(--rule);
+    overflow: hidden;
+  }
+
+  .map-visual {
+    width: 100%;
+    height: 130px;
+    background: #c9b99a;
+    position: relative;
+  }
+
+  .map-visual::before {
+    content: '';
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(circle 4px at 28% 45%, var(--accent) 0, transparent 4px),
+      radial-gradient(circle 4px at 52% 28%, var(--accent) 0, transparent 4px),
+      radial-gradient(circle 4px at 68% 62%, var(--accent) 0, transparent 4px),
+      radial-gradient(circle 4px at 42% 72%, var(--accent) 0, transparent 4px),
+      radial-gradient(circle 4px at 18% 65%, var(--accent) 0, transparent 4px),
+      radial-gradient(circle 4px at 78% 38%, var(--accent) 0, transparent 4px),
+      repeating-linear-gradient(0deg, rgba(26,20,16,0.06) 0 1px, transparent 1px 28px),
+      repeating-linear-gradient(90deg, rgba(26,20,16,0.06) 0 1px, transparent 1px 28px);
+  }
+
+  .map-label {
+    position: absolute;
+    bottom: 10px; right: 12px;
+    font-family: 'DM Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: rgba(26,20,16,0.45);
+  }
+
+  .map-caption {
+    padding: 16px 18px;
+    background: var(--light-bg);
+    border-top: 1px solid var(--rule);
+  }
+
+  .map-caption p {
+    font-size: 13px;
+    color: var(--warm-mid);
+    font-style: italic;
+    line-height: 1.5;
+  }
+</style>
+</head>
+<body>
+
+<!-- TESTATA RUBRICA -->
+<div class="rubrica-header">
+  <div class="rubrica-eyebrow">Rubrica · Città sentimentale</div>
+  <h1 class="rubrica-title">Il mio angolo<br><em>dell'anima</em></h1>
+  <p class="rubrica-tagline">Il luogo della città dove torni sempre.</p>
+</div>
+
+<!-- ARTICOLO -->
+<div class="body-text">
+  <p>C'è una panchina in fondo a corso Vittorio Emanuele, proprio dove i platani cominciano a diradarsi e la luce del pomeriggio filtra obliqua tra i rami. Non è speciale. Il legno è consunto, la vernice verde sbiadita. Eppure ci torno. Quando una storia non si chiude, quando il rumore della città diventa troppo, quando ho bisogno di un posto per pensare senza dover rispondere a nessuno.</p>
+
+  <p>Ogni città ha questo luogo. Non è necessariamente bello. Spesso è banale: un angolo di strada, un tavolino al bar di sempre, un ponte, un giardino condominiale. Ma è <strong>il luogo dove si è sé stessi</strong>, senza necessità di spiegarlo.</p>
+
+  <div class="pull-quote">
+    <p>Torino ha mille di questi angoli. Ciascuno appartiene a qualcuno. Insieme, formano la mappa emotiva vera della città.</p>
+  </div>
+
+  <p>Questa rubrica nasce da una domanda semplice: <strong>qual è il tuo angolo?</strong> Non il più fotografato, non il più instagrammabile. Quello a cui torni quando ne hai bisogno. Quello che, in qualche modo, ti appartiene.</p>
+</div>
+
+<!-- INFO STRIP (sostituisce i box sidebar) -->
+<div class="info-strip">
+  <div class="info-item">
+    <div class="info-label">Come partecipare</div>
+    <div class="info-value">Scrivi il racconto nel form qui sotto. Puoi allegare una foto. I contributi selezionati saranno pubblicati.</div>
+  </div>
+  <div class="info-item">
+    <div class="info-label">Hashtag</div>
+    <div class="info-value"><a href="#">#ilmioangolo</a> &nbsp; <a href="#">#torino</a></div>
+  </div>
+  <div class="info-item">
+    <div class="info-label">Prossimo step</div>
+    <div class="info-value">Dopo 7 giorni: articolo collettivo con i racconti più belli.</div>
+  </div>
+</div>
+
+<!-- DOMANDA + FORM -->
+<div class="question-block">
+  <h2>Qual è l'angolo della tua città in cui torni sempre?</h2>
+  <p class="sub">Dove vai quando hai bisogno di fermarti un momento?</p>
+
+  <div class="form-stack">
+    <textarea placeholder="Descrivi il tuo luogo. Bastano poche righe — l'importante è che sia vero."></textarea>
+    <div class="form-row">
+      <input type="text" placeholder="Nome o nickname">
+      <input type="text" placeholder="Quartiere / zona">
+    </div>
+    <div class="upload-row">⊕ &nbsp; Allega una foto del luogo</div>
+    <button class="submit-btn">Invia il tuo racconto</button>
+  </div>
+</div>
+
+<!-- GALLERIA LETTORI -->
+<div class="readers-header">
+  <h2>I vostri angoli</h2>
+  <span>24 racconti ricevuti</span>
+</div>
+
+<div class="reader-card">
+  <div class="card-num">01</div>
+  <div>
+    <div class="card-location">Vanchiglia</div>
+    <p class="card-quote">«Il muretto sul Po, all'alba. Ci vado quando non riesco a dormire. Il fiume non giudica.»</p>
+    <div class="card-author">— Marco T.</div>
+  </div>
+</div>
+
+<div class="reader-card">
+  <div class="card-num">02</div>
+  <div>
+    <div class="card-location">Crocetta</div>
+    <p class="card-quote">«Il banco del fruttivendolo di via Sacchi. Mia madre ci andava ogni sabato. Io ci torno per sentire ancora il suo odore.»</p>
+    <div class="card-author">— Giulia R.</div>
+  </div>
+</div>
+
+<div class="reader-card">
+  <div class="card-num">03</div>
+  <div>
+    <div class="card-location">Borgo Po</div>
+    <p class="card-quote">«L'ultimo tavolino del bar all'angolo. Ci sto un'ora ogni lunedì. È l'unico momento della settimana in cui non devo fare niente.»</p>
+    <div class="card-author">— A. M., lettore</div>
+  </div>
+</div>
+
+<!-- MAPPA TEASER -->
+<div class="map-teaser">
+  <div class="map-visual">
+    <div class="map-label">Mappa in costruzione</div>
+  </div>
+  <div class="map-caption">
+    <p>Man mano che arrivano i racconti, costruiamo insieme la mappa sentimentale di Torino. Ogni punto è un luogo. Ogni luogo è una storia.</p>
+  </div>
+</div>
+
+</body>
+</html>
